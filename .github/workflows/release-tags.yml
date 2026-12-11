@@ -4,11 +4,13 @@ name: Release tagged build
 on:
   push:
     tags: [ '*' ]
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
   release-tags:
+    if: ${{ startsWith(github.ref, 'refs/tags/') }}
     uses: GTNewHorizons/GTNH-Actions-Workflows/.github/workflows/release-tags.yml@master
     secrets: inherit
