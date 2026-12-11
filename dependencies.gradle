@@ -33,33 +33,33 @@
  *
  * For more details, see https://docs.gradle.org/8.0.1/userguide/java_library_plugin.html#sec:java_library_configurations_graph
  */
-// GTNH 2.9.0 随包提供的 GTNHLib 版本
+// GTNH 2.9.2 随包提供的 GTNHLib 版本
 configurations.all {
     resolutionStrategy {
-        force 'com.github.GTNewHorizons:GTNHLib:0.11.54'
+        force 'com.github.GTNewHorizons:GTNHLib:0.11.58'
     }
 }
 
 dependencies {
-    // JNA for Windows IME control
+        // JNA for Windows IME control
 //    shadowImplementation('net.java.dev.jna:jna:5.14.0')
 //    shadowImplementation('net.java.dev.jna:jna-platform:5.14.0')
 
-    devOnlyNonPublishable('com.github.GTNewHorizons:NotEnoughItems:2.8.171-GTNH:dev')
-    devOnlyNonPublishable('com.github.GTNewHorizons:waila:1.19.34:dev')
-    runtimeOnlyNonPublishable('com.github.GTNewHorizons:Angelica:2.2.43:dev')
-    runtimeOnlyNonPublishable('com.github.GTNewHorizons:ServerUtilities:2.4.22:dev')
-    runtimeOnlyNonPublishable('com.github.GTNewHorizons:Draconic-Evolution:1.5.35-GTNH:dev')
+    devOnlyNonPublishable('com.github.GTNewHorizons:NotEnoughItems:2.8.176-GTNH:dev')
+    devOnlyNonPublishable('com.github.GTNewHorizons:waila:1.19.36:dev')
+    runtimeOnlyNonPublishable('com.github.GTNewHorizons:Angelica:2.2.46:dev')
+    runtimeOnlyNonPublishable('com.github.GTNewHorizons:ServerUtilities:2.5.4:dev')
+    runtimeOnlyNonPublishable('com.github.GTNewHorizons:Draconic-Evolution:1.5.37-GTNH:dev')
 
 
     // AE
-    api('com.github.GTNewHorizons:Applied-Energistics-2-Unofficial:rv3-beta-1095-GTNH:dev')
-    api('com.github.GTNewHorizons:AE2FluidCraft-Rework:1.5.116-gtnh:dev') {
+    api('com.github.GTNewHorizons:Applied-Energistics-2-Unofficial:rv3-beta-1104-GTNH:dev')
+    api('com.github.GTNewHorizons:AE2FluidCraft-Rework:1.6.0-gtnh:dev') {
         exclude group: 'com.github.GTNewHorizons', module: 'Applied-Energistics-2-Unofficial'
     }
 
     // GT
-    api('com.github.GTNewHorizons:GT5-Unofficial:5.09.54.265:dev') {
+    api('com.github.GTNewHorizons:GT5-Unofficial:5.09.54.277:dev') {
         exclude group: 'com.github.GTNewHorizons', module: 'Applied-Energistics-2-Unofficial'
         exclude group: 'com.github.GTNewHorizons', module: 'AE2FluidCraft-Rework'
         // 这两个编译期依赖供 GT5U 的联动功能使用。
