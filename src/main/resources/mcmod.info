@@ -7,10 +7,10 @@
       "description": "Private content for GTNH.",
       "version": "${modVersion}",
       "mcversion": "${minecraftVersion}",
-      "url": "https://github.com/XSana/TakoTech",
+      "url": "https://github.com/Lulozi/TakoTechUp",
       "updateUrl": "",
       "authorList": [
-        "XSana"
+        "Lulo"
       ],
       "credits": "",
       "logoFile": "assets/takotech/logo.png",
