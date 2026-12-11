@@ -1,4 +1,4 @@
-[原仓库 XSana/TakoTech](https://github.com/XSana/TakoTech)
+在[原仓库 XSana/TakoTech](https://github.com/XSana/TakoTech) 原仓库的基础上再基于 [fork仓库 DualLycoris/TakoTech 的 TakoTech 0.5.0](https://github.com/DualLycoris/TakoTech)进行 GTNH 2.9.2 适用性升级。
 
 <div align="center">
   <img alt="logo" src="docs/image/logo.png">
@@ -12,7 +12,8 @@ TakoTech(塔可科技)，主要用于改善在与我的小伙伴游玩[GTNH](htt
 
 ### 目标
 
-- [X] 中文输入修正 ([InputFix](https://github.com/zlainsama/InputFix))
+- [x] ~~内置 中文输入修正 [InputFix](https://github.com/zlainsama/InputFix)~~ 
+ **「GTNH 2.9 LWJGL3已内置实现」** *推荐更新至 [lwjgl3ify-3.1.1+](https://github.com/GTNewHorizons/lwjgl3ify/releases/tag/3.1.1) ，3.1.1修复了输入法候选窗口位置问题。*
 - [X] **矿物存储元件**（灵感来源于[AE2Things](https://github.com/asdflj/AE2Things)，qz-miner太强了得有东西装下他挖的矿）
   - [点击查看使用手册](https://github.com/XSana/TakoTech/wiki/%E7%9F%BF%E7%89%A9%E5%AD%98%E5%82%A8%E5%85%83%E4%BB%B6%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C)
   - 目标是简化矿物处理以及减少矿典卡使用
@@ -25,8 +26,11 @@ TakoTech(塔可科技)，主要用于改善在与我的小伙伴游玩[GTNH](htt
 
 ### 版本支持
 
-> 需要 GTNHLib 作为前置。以下列出各版本对应的 GTNH 整合包。
+> 需要GTNHLib作为前置
+>
+> 只作为开发使用依赖版本参考，部分版本可能可以跨版本兼容（未测试）
 
+- 0.5.1 (GTNH 2.9.2)
 - 0.5.0 (GTNH 2.9.0)
 - 0.3.3 - 0.3.4 (GTNH 2.8.4)
 - 0.3.2 (GTNH28-RC1)
