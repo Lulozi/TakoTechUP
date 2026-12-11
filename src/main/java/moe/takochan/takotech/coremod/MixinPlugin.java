@@ -3,13 +3,10 @@ package moe.takochan.takotech.coremod;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
-import java.util.stream.Stream;
 
 import org.spongepowered.asm.lib.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
-
-import cpw.mods.fml.relauncher.FMLLaunchHandler;
 
 public class MixinPlugin implements IMixinConfigPlugin {
 
@@ -60,16 +57,6 @@ public class MixinPlugin implements IMixinConfigPlugin {
     @Override
     public List<String> getMixins() {
         List<String> mixins = new ArrayList<>();
-
-        boolean isClient = FMLLaunchHandler.side()
-            .isClient();
-
-        // 如果已经加了InputFix，或LWJGL3ify（Java17+）则不执行Mixin修复
-        if (isClient && Stream.of("lain.mods.inputfix.InputFix", "me.eigenraven.lwjgl3ify.core.Lwjgl3ifyCoremod")
-            .noneMatch(this::isClassExistSafe)) {
-            mixins.add("InputFixMixin");
-        }
-
         mixins.add("NetHandlerPlayServerMixin");
 
         // 返回要应用的 Mixin 类名
@@ -98,12 +85,4 @@ public class MixinPlugin implements IMixinConfigPlugin {
     @Override
     public void postApply(String s, ClassNode classNode, String s1, IMixinInfo iMixinInfo) {}
 
-    private boolean isClassExistSafe(String className) {
-        try {
-            Class.forName(className);
-            return true;
-        } catch (ClassNotFoundException e) {
-            return false;
-        }
-    }
 }
