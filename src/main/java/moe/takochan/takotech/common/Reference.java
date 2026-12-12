@@ -20,7 +20,7 @@ public class Reference {
     /**
      * 模组名称。
      */
-    public static final String MODNAME = "TakoTech";
+    public static final String MODNAME = "TakoTechUP";
 
     /**
      * 模组的组名。
