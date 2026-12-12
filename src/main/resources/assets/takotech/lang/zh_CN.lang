@@ -29,3 +29,7 @@ gui.takotech.toolbox_plus.title=高级工具箱
 
 key.takotech.category=塔可科技UP
 key.takotech.toolbox_plus.desc=切换工具 - 高级工具箱
+key.takotech.mouse.left=鼠标左键
+key.takotech.mouse.right=鼠标右键
+key.takotech.mouse.middle=鼠标中键
+key.takotech.mouse.button=鼠标按键 %s

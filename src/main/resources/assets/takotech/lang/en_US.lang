@@ -29,3 +29,7 @@ gui.takotech.toolbox_plus.title=Advanced Toolbox
 
 key.takotech.category=TakoTechUP
 key.takotech.toolbox_plus.desc=Selector Tool - Toolbox Plus
+key.takotech.mouse.left=Mouse Left
+key.takotech.mouse.right=Mouse Right
+key.takotech.mouse.middle=Mouse Middle
+key.takotech.mouse.button=Mouse Button %s

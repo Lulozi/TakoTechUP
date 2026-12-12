@@ -134,9 +134,8 @@ public class ItemToolboxPlus extends ItemGTToolbox implements IBaseItem {
             gameSettings.keyBindPickBlock,
             "toolbox_plus.select_tool");
         if (selectTool != null) {
-            String switchToolTooltip = I18nUtils.tooltip(
-                NameConstants.ITEM_TOOLBOX_PLUS_DESC,
-                GameSettings.getKeyDisplayString(selectTool.getKeyCode()));
+            String switchToolTooltip = I18nUtils
+                .tooltip(NameConstants.ITEM_TOOLBOX_PLUS_DESC, I18nUtils.keyDisplayName(selectTool.getKeyCode()));
             if (selectToolTooltipIndex >= 0) {
                 lines.add(selectToolTooltipIndex + 1, switchToolTooltip);
             } else {
@@ -155,7 +154,7 @@ public class ItemToolboxPlus extends ItemGTToolbox implements IBaseItem {
     }
 
     private static String formatKeyBinding(KeyBinding keyBinding) {
-        return "§6[" + GameSettings.getKeyDisplayString(keyBinding.getKeyCode()) + "]§r";
+        return "§6[" + I18nUtils.keyDisplayName(keyBinding.getKeyCode()) + "]§r";
     }
 
     /**

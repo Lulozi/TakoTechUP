@@ -1,6 +1,7 @@
 package moe.takochan.takotech.utils;
 
 import net.minecraft.client.resources.I18n;
+import net.minecraft.client.settings.GameSettings;
 
 public class I18nUtils {
 
@@ -28,6 +29,22 @@ public class I18nUtils {
     // 按键绑定名称
     public static String key(String key) {
         return format(DOMAIN_KEY, key);
+    }
+
+    // 鼠标键独立本地化
+    public static String keyDisplayName(int keyCode) {
+        if (keyCode >= 0) return GameSettings.getKeyDisplayString(keyCode);
+
+        switch (keyCode) {
+            case -100:
+                return key("mouse.left");
+            case -99:
+                return key("mouse.right");
+            case -98:
+                return key("mouse.middle");
+            default:
+                return I18n.format("key.takotech.mouse.button", keyCode + 101);
+        }
     }
 
     // 带参数的格式化方法
