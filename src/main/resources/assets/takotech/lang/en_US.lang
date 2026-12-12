@@ -23,6 +23,7 @@ tooltip.takotech.web_controller.desc=Unfinished, do not use. It may cause archiv
 tooltip.takotech.web_controller.desc.1=Controller Id
 
 tooltip.takotech.toolbox_plus.desc=§rPress §6%s §rto switch tools
+gui.takotech.toolbox_plus.title=Advanced Toolbox
 
 key.takotech.category=TakoTechUP
 key.takotech.toolbox_plus.desc=Selector Tool - Toolbox Plus
