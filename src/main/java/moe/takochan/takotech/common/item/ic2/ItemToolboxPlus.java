@@ -5,12 +5,16 @@ import static moe.takochan.takotech.client.settings.GameSettings.selectTool;
 import java.util.List;
 import java.util.Optional;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.client.resources.I18n;
 import net.minecraft.client.settings.GameSettings;
+import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
+import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
 import cpw.mods.fml.relauncher.Side;
@@ -118,12 +122,39 @@ public class ItemToolboxPlus extends ItemGTToolbox implements IBaseItem {
     public void addInformation(final ItemStack itemStack, final EntityPlayer player, final List<String> lines,
         final boolean displayMoreInfo) {
         super.addInformation(itemStack, player, lines, displayMoreInfo);
+        GameSettings gameSettings = Minecraft.getMinecraft().gameSettings;
+        replaceToolboxTooltip(
+            lines,
+            "GT5U.item.toolbox.tooltip.open_toolbox",
+            gameSettings.keyBindUseItem,
+            "toolbox_plus.open_toolbox");
+        int selectToolTooltipIndex = replaceToolboxTooltip(
+            lines,
+            "GT5U.item.toolbox.tooltip.select_tool",
+            gameSettings.keyBindPickBlock,
+            "toolbox_plus.select_tool");
         if (selectTool != null) {
-            lines.add(
-                I18nUtils.tooltip(
-                    NameConstants.ITEM_TOOLBOX_PLUS_DESC,
-                    GameSettings.getKeyDisplayString(selectTool.getKeyCode())));
+            String switchToolTooltip = I18nUtils
+                .tooltip(NameConstants.ITEM_TOOLBOX_PLUS_DESC, I18nUtils.keyDisplayName(selectTool.getKeyCode()));
+            if (selectToolTooltipIndex >= 0) {
+                lines.add(selectToolTooltipIndex + 1, switchToolTooltip);
+            } else {
+                lines.add(switchToolTooltip);
+            }
         }
+    }
+
+    private static int replaceToolboxTooltip(List<String> lines, String translationKey, KeyBinding keyBinding,
+        String replacementKey) {
+        String current = StatCollector
+            .translateToLocalFormatted(translationKey, I18n.format(keyBinding.getKeyDescription()));
+        int index = lines.indexOf(current);
+        if (index >= 0) lines.set(index, I18nUtils.tooltip(replacementKey, formatKeyBinding(keyBinding)));
+        return index;
+    }
+
+    private static String formatKeyBinding(KeyBinding keyBinding) {
+        return "§6[" + I18nUtils.keyDisplayName(keyBinding.getKeyCode()) + "]§r";
     }
 
     /**

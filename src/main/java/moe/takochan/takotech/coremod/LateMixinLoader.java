@@ -34,6 +34,7 @@ public class LateMixinLoader implements ILateMixinLoader {
         if (map.containsKey("gregtech")) {
             if (isClient) {
                 mixins.add("gt.MetaGeneratedToolRendererMixin");
+                mixins.add("gt.ToolboxInventoryGuiMixin");
             }
             mixins.add("gt.MetaGeneratedToolMixin");
             mixins.add("gt.GTGenericItemMixin");

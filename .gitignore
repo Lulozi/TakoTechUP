@@ -25,6 +25,8 @@ whitelist.json
 /out/
 /.workbuddy/*
 /.work/*
+/.agents/*
+AGENTS.md
 *.iml
 *.ipr
 *.iws

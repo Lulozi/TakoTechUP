@@ -2,12 +2,12 @@
 
 <div align="center">
   <img alt="logo" src="docs/image/logo.png">
-  <h1 align="center" style="margin-top: 0">TakoTech</h1>
+  <h1 align="center" style="margin-top: 0">TakoTechUP</h1>
 </div>
 
 ### 介绍
 
-TakoTech(塔可科技)，主要用于改善在与我的小伙伴游玩[GTNH](https://github.com/GTNewHorizons/GT-New-Horizons-Modpack)
+TakoTechUP(塔可科技UP)，基于TakoTech(塔可科技)的自用升级，主要用于改善在与我的小伙伴游玩[GTNH](https://github.com/GTNewHorizons/GT-New-Horizons-Modpack)
 时锁遇到的一些问题，随缘更新各种奇怪的东西。
 
 ### 目标
@@ -30,7 +30,7 @@ TakoTech(塔可科技)，主要用于改善在与我的小伙伴游玩[GTNH](htt
 >
 > 只作为开发使用依赖版本参考，部分版本可能可以跨版本兼容（未测试）
 
-- 0.5.1 (GTNH 2.9.2)
+- 0.5.1 - 0.5.2(GTNH 2.9.2)
 - 0.5.0 (GTNH 2.9.0)
 - 0.3.3 - 0.3.4 (GTNH 2.8.4)
 - 0.3.2 (GTNH28-RC1)
