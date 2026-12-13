@@ -3,10 +3,12 @@ package moe.takochan.takotech.client.gui;
 import static moe.takochan.takotech.common.Reference.NEI_MOD_ID;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.inventory.GuiContainer;
@@ -29,6 +31,7 @@ import cpw.mods.fml.common.Optional;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import gregtech.api.enums.ToolboxSlot;
+import moe.takochan.takotech.client.ToolboxToolSuggestion;
 import moe.takochan.takotech.client.gui.container.ContainerToolboxPlusSelect;
 import moe.takochan.takotech.client.settings.ToolboxMenuInputState;
 import moe.takochan.takotech.common.loader.ItemLoader;
@@ -72,6 +75,8 @@ public class GuiToolboxPlusSelect extends GuiContainer implements INEIGuiHandler
     private static final int GT_BOTTOM_SECTOR_INDEX = 2;
     // 正下方扇区，融合样式在此插入工具箱
     private static final double GT_BOTTOM_SECTOR_ANGLE = 90D;
+    // 可用工具扇区的呼吸周期
+    private static final int SUGGESTION_PULSE_MS = 1600;
     // 图标与红叉尺寸，与 GT 原版一致
     private static final int ICON_SIZE = 18;
     private static final int CROSS_SIZE = 16;
@@ -106,6 +111,8 @@ public class GuiToolboxPlusSelect extends GuiContainer implements INEIGuiHandler
     private int activeSlot = -1;
     // 选取工具后，关闭时补一次手部挥动
     private boolean swingOnClose;
+    // 准星方块可用的槽位
+    private Set<Integer> suggestedSlots = Collections.emptySet();
 
     public GuiToolboxPlusSelect(ContainerToolboxPlusSelect container) {
         super(container);
@@ -133,6 +140,7 @@ public class GuiToolboxPlusSelect extends GuiContainer implements INEIGuiHandler
         }
         loadOptions(held);
         // 打开时记录准星方块可用的工具
+        suggestedSlots = ToolboxToolSuggestion.current();
     }
 
     /**
@@ -429,7 +437,13 @@ public class GuiToolboxPlusSelect extends GuiContainer implements INEIGuiHandler
         tess.startDrawingQuads();
         for (int i = 0; i < count; i++) {
             float[] color = getSectorColor(i);
-            tess.setColorRGBA_F(color[0], color[1], color[2], color[3] * alpha);
+            float sectorAlpha = color[3] * alpha;
+            // 可用工具扇区用悬停色渐灭渐亮，悬停时保持常量
+            if (isSuggestedSector(i)) {
+                color = getHoverSectorColor();
+                sectorAlpha = color[3] * alpha * (i == hoveredIndex ? 1F : getSuggestionPulse());
+            }
+            tess.setColorRGBA_F(color[0], color[1], color[2], sectorAlpha);
 
             for (float[][] segment : sectors.get(i)) {
                 float[] pos1Out = segment[0];
@@ -469,6 +483,31 @@ public class GuiToolboxPlusSelect extends GuiContainer implements INEIGuiHandler
                 // 取消项只画文字
                 break;
         }
+    }
+
+    /**
+     * 扇区是否对应准星方块可处理的工具。
+     */
+    private boolean isSuggestedSector(int index) {
+        MenuOption option = options.get(index);
+        return option.slot >= 0 && suggestedSlots.contains(option.slot);
+    }
+
+    /**
+     * 不含悬停判定的高亮扇区颜色。
+     */
+    private float[] getHoverSectorColor() {
+        return style == ToolboxMenuStyle.GregTech ? GT_HOVER_COLOR : TOKO_HOVER_COLOR;
+    }
+
+    /**
+     * 可用工具扇区的呼吸系数。
+     */
+    private float getSuggestionPulse() {
+        long startedAt = closing ? closingStartedAtNanos : openedAtNanos;
+        double elapsed = Math.max(0L, System.nanoTime() - startedAt) / 1.0E6D;
+        double phase = elapsed % SUGGESTION_PULSE_MS / (double) SUGGESTION_PULSE_MS * Math.PI * 2D;
+        return 0.25F + 0.75F * (float) ((Math.cos(phase) + 1D) / 2D);
     }
 
     /**
