@@ -28,7 +28,8 @@ tooltip.takotech.toolbox_plus.select_tool=%s: Open tool selection wheel
 gui.takotech.toolbox_plus.title=Advanced Toolbox
 
 key.takotech.category=TakoTechUP
-key.takotech.toolbox_plus.desc=Selector Tool - Toolbox Plus
+key.takotech.toolbox_plus.desc=Open tool selection menu - Toolbox Plus
+key.takotech.toolbox_plus.hold=Hold tool selection menu - Toolbox Plus
 key.takotech.mouse.left=Mouse Left
 key.takotech.mouse.right=Mouse Right
 key.takotech.mouse.middle=Mouse Middle

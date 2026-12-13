@@ -28,7 +28,8 @@ tooltip.takotech.toolbox_plus.select_tool=%s：打开工具选择轮盘
 gui.takotech.toolbox_plus.title=高级工具箱
 
 key.takotech.category=塔可科技UP
-key.takotech.toolbox_plus.desc=切换工具 - 高级工具箱
+key.takotech.toolbox_plus.desc=打开工具选择菜单 - 高级工具箱
+key.takotech.toolbox_plus.hold=按住工具选择菜单 - 高级工具箱
 key.takotech.mouse.left=鼠标左键
 key.takotech.mouse.right=鼠标右键
 key.takotech.mouse.middle=鼠标中键

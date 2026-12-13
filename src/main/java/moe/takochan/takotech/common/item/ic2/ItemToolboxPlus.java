@@ -110,6 +110,18 @@ public class ItemToolboxPlus extends ItemGTToolbox implements IBaseItem {
     }
 
     /**
+     * 屏蔽 GT 的选取切换，只拦截本模组工具箱。
+     *
+     * @param toolbox 工具箱物品
+     * @param player  玩家
+     * @return 恒为 true，表示事件已处理
+     */
+    @Override
+    public boolean onPickBlock(ItemStack toolbox, EntityPlayer player) {
+        return true;
+    }
+
+    /**
      * 添加物品信息
      *
      * @param itemStack       物品堆栈
