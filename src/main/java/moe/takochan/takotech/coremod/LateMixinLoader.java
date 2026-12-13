@@ -35,6 +35,7 @@ public class LateMixinLoader implements ILateMixinLoader {
             if (isClient) {
                 mixins.add("gt.MetaGeneratedToolRendererMixin");
                 mixins.add("gt.ToolboxInventoryGuiMixin");
+                mixins.add("gt.ToolboxCustomItemSlotMixin");
             }
             mixins.add("gt.MetaGeneratedToolMixin");
             mixins.add("gt.GTGenericItemMixin");

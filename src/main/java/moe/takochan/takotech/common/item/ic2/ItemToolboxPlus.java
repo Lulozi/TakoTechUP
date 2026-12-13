@@ -110,6 +110,18 @@ public class ItemToolboxPlus extends ItemGTToolbox implements IBaseItem {
     }
 
     /**
+     * 屏蔽 GT 的选取切换，只拦截本模组工具箱。
+     *
+     * @param toolbox 工具箱物品
+     * @param player  玩家
+     * @return 恒为 true，表示事件已处理
+     */
+    @Override
+    public boolean onPickBlock(ItemStack toolbox, EntityPlayer player) {
+        return true;
+    }
+
+    /**
      * 添加物品信息
      *
      * @param itemStack       物品堆栈
@@ -122,39 +134,55 @@ public class ItemToolboxPlus extends ItemGTToolbox implements IBaseItem {
     public void addInformation(final ItemStack itemStack, final EntityPlayer player, final List<String> lines,
         final boolean displayMoreInfo) {
         super.addInformation(itemStack, player, lines, displayMoreInfo);
+        // 去掉 GT 的签名行与副标题
+        lines.removeIf(ItemToolboxPlus::isDecorativeTooltipLine);
         GameSettings gameSettings = Minecraft.getMinecraft().gameSettings;
         replaceToolboxTooltip(
             lines,
             "GT5U.item.toolbox.tooltip.open_toolbox",
             gameSettings.keyBindUseItem,
+            gameSettings.keyBindUseItem,
             "toolbox_plus.open_toolbox");
+        // 用原 pick-block 文本定位 GT 提示，替换成本模组的按键
         int selectToolTooltipIndex = replaceToolboxTooltip(
             lines,
             "GT5U.item.toolbox.tooltip.select_tool",
+            selectTool,
             gameSettings.keyBindPickBlock,
             "toolbox_plus.select_tool");
-        if (selectTool != null) {
-            String switchToolTooltip = I18nUtils
-                .tooltip(NameConstants.ITEM_TOOLBOX_PLUS_DESC, I18nUtils.keyDisplayName(selectTool.getKeyCode()));
-            if (selectToolTooltipIndex >= 0) {
-                lines.add(selectToolTooltipIndex + 1, switchToolTooltip);
-            } else {
-                lines.add(switchToolTooltip);
-            }
+        // 统一按键时长按键码与短按相同，不能读 holdTool 自己的键码
+        int holdKeyCode = moe.takochan.takotech.client.settings.GameSettings.getHoldKeyCode();
+        String holdToolTooltip = I18nUtils
+            .tooltip(NameConstants.ITEM_TOOLBOX_PLUS_DESC, I18nUtils.keyDisplayNameBracketed(holdKeyCode));
+        if (selectToolTooltipIndex >= 0) {
+            lines.add(selectToolTooltipIndex + 1, holdToolTooltip);
+        } else {
+            lines.add(holdToolTooltip);
         }
     }
 
-    private static int replaceToolboxTooltip(List<String> lines, String translationKey, KeyBinding keyBinding,
-        String replacementKey) {
+    /**
+     * 是否为 GT 附带的装饰性文案（签名、副标题）。
+     */
+    private static boolean isDecorativeTooltipLine(String line) {
+        if (line == null) return false;
+        return line.contains("Querns") || line.contains("epic")
+            || line.contains("engineering journey")
+            || line.contains("史诗")
+            || line.contains("工程之旅");
+    }
+
+    private static int replaceToolboxTooltip(List<String> lines, String translationKey, KeyBinding displayKeyBinding,
+        KeyBinding sourceKeyBinding, String replacementKey) {
         String current = StatCollector
-            .translateToLocalFormatted(translationKey, I18n.format(keyBinding.getKeyDescription()));
+            .translateToLocalFormatted(translationKey, I18n.format(sourceKeyBinding.getKeyDescription()));
         int index = lines.indexOf(current);
-        if (index >= 0) lines.set(index, I18nUtils.tooltip(replacementKey, formatKeyBinding(keyBinding)));
+        if (index >= 0) lines.set(index, I18nUtils.tooltip(replacementKey, formatKeyBinding(displayKeyBinding)));
         return index;
     }
 
     private static String formatKeyBinding(KeyBinding keyBinding) {
-        return "§6[" + I18nUtils.keyDisplayName(keyBinding.getKeyCode()) + "]§r";
+        return I18nUtils.keyDisplayNameBracketed(keyBinding.getKeyCode());
     }
 
     /**

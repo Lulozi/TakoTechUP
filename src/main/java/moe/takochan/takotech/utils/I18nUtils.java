@@ -10,6 +10,7 @@ public class I18nUtils {
     private static final String DOMAIN_GUI = "gui.takotech.%s";
     private static final String DOMAIN_TOOLTIP = "tooltip.takotech.%s";
     private static final String DOMAIN_KEY = "key.takotech.%s";
+    private static final String DOMAIN_CHAT = "chat.takotech.%s";
 
     // Tile 实体名称
     public static String tile(String key) {
@@ -31,6 +32,11 @@ public class I18nUtils {
         return format(DOMAIN_KEY, key);
     }
 
+    // 聊天提示
+    public static String chat(String key) {
+        return format(DOMAIN_CHAT, key);
+    }
+
     // 鼠标键独立本地化
     public static String keyDisplayName(int keyCode) {
         if (keyCode >= 0) return GameSettings.getKeyDisplayString(keyCode);
@@ -50,6 +56,11 @@ public class I18nUtils {
     // 带参数的格式化方法
     public static String tooltip(String key, Object... args) {
         return I18n.format(String.format(DOMAIN_TOOLTIP, key), args);
+    }
+
+    // 提示文字中的按键样式
+    public static String keyDisplayNameBracketed(int keyCode) {
+        return "§6[" + keyDisplayName(keyCode) + "]§r";
     }
 
     // 通用格式化方法

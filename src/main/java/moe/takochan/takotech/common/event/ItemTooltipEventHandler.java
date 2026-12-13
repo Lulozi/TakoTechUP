@@ -1,10 +1,7 @@
 package moe.takochan.takotech.common.event;
 
-import static moe.takochan.takotech.client.settings.GameSettings.selectTool;
-
 import java.util.List;
 
-import net.minecraft.client.settings.GameSettings;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
@@ -13,6 +10,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import gregtech.api.items.MetaGeneratedTool;
+import moe.takochan.takotech.client.settings.GameSettings;
 import moe.takochan.takotech.constants.NBTConstants;
 import moe.takochan.takotech.constants.NameConstants;
 import moe.takochan.takotech.utils.CommonUtils;
@@ -34,15 +32,22 @@ public class ItemTooltipEventHandler {
     }
 
     private void addToolBoxTip(ItemStack aStack, List<String> aList) {
-        // 获取物品的 NBT 数据
+        // 读取 NBT
         NBTTagCompound nbt = CommonUtils.openNbtData(aStack);
-        // 检查是否存在工具箱数据和槽位数据
+        // 仅有工具箱数据与槽位数据时才提示
         if (!nbt.hasKey(NBTConstants.TOOLBOX_DATA) || !nbt.hasKey(NBTConstants.TOOLBOX_SLOT)) return;
-        // 添加工具箱的描述信息
+
+        // 与高级工具箱本体保持同样的短按 / 长按两行
+        String selectLine = I18nUtils
+            .tooltip("toolbox_plus.select_tool", I18nUtils.keyDisplayNameBracketed(GameSettings.getShortKeyCode()));
+        String holdLine = I18nUtils.tooltip(
+            NameConstants.ITEM_TOOLBOX_PLUS_DESC,
+            I18nUtils.keyDisplayNameBracketed(GameSettings.getHoldKeyCode()));
+
+        // 先清掉已有的同名行，避免重复
+        aList.removeIf(line -> line.equals(selectLine) || line.equals(holdLine));
         aList.add("");
-        aList.add(
-            I18nUtils.tooltip(
-                NameConstants.ITEM_TOOLBOX_PLUS_DESC,
-                GameSettings.getKeyDisplayString(selectTool.getKeyCode())));
+        aList.add(selectLine);
+        aList.add(holdLine);
     }
 }

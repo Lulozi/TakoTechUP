@@ -22,13 +22,55 @@ tooltip.takotech.ore_storage_cell.desc.exclude=Excluded Ore Dictionary Prefixes
 tooltip.takotech.web_controller.desc=Unfinished, do not use. It may cause archive corruption.
 tooltip.takotech.web_controller.desc.1=Controller Id
 
-tooltip.takotech.toolbox_plus.desc=§rHold §6[%s] §rto open the tool switch menu
+tooltip.takotech.toolbox_plus.desc=§rHold %s to keep the tool selection menu open
 tooltip.takotech.toolbox_plus.open_toolbox=%s: Open toolbox
-tooltip.takotech.toolbox_plus.select_tool=%s: Open tool selection wheel
+tooltip.takotech.toolbox_plus.select_tool=§rShort-press %s to open the tool selection menu
 gui.takotech.toolbox_plus.title=Advanced Toolbox
 
+# Config screen
+gui.takotech.config.title=TakoTechUP Config
+gui.takotech.config.done=Done
+gui.takotech.config.cancel=Cancel
+gui.takotech.config.on=On
+gui.takotech.config.off=Off
+
+config.takotech.group.ore=Ore Dictionary Matching
+config.takotech.ore.oreDefs.name=Ore dictionary prefixes
+config.takotech.ore.oreDefs.comment=Comma-separated prefixes the ore storage cell uses to decide which items it accepts.
+
+config.takotech.group.web=Web Controller
+config.takotech.web.isEnabled.name=Enable Web Controller
+config.takotech.web.isEnabled.comment=Turning this off removes the block and its recipe from the game; a restart is required for the change to take effect.
+config.takotech.web.allowSelfHosting.name=Allow self-hosted servers
+config.takotech.web.allowSelfHosting.comment=Lets the client connect to a server you host yourself instead of the default address only.
+config.takotech.web.defaultServerAddress.name=Default server address
+config.takotech.web.defaultServerAddress.comment=IP or domain used while no address has been set separately.
+config.takotech.web.defaultPort.name=Default port
+config.takotech.web.defaultPort.comment=Port used when connecting, anywhere from 0 to 65535.
+config.takotech.web.useSSL.name=Enable encrypted connection
+config.takotech.web.useSSL.comment=Turn on when the server speaks https, so traffic is encrypted before it leaves the client.
+
+config.takotech.group.toolbox=Advanced Toolbox
+config.takotech.toolbox.renderToolTip.name=Show tool tooltip on hover
+config.takotech.toolbox.renderToolTip.comment=While the cursor rests on a wheel sector, also pop up the full tooltip of that item.
+config.takotech.toolbox.unifiedMenuKey.name=Use a single menu key
+config.takotech.toolbox.unifiedMenuKey.comment=Leaves one entry, "Open tool selection menu", in Controls: a quick tap opens the persistent wheel, holding it selects on release.
+config.takotech.toolbox.unifiedMenuStyle.name=Use a single menu theme
+config.takotech.toolbox.unifiedMenuStyle.comment=Short press and long press share the same wheel theme; turn it off to give each its own.
+config.takotech.toolbox.menuStyle.name=Menu theme
+config.takotech.toolbox.menuStyle.comment=Wheel theme shared by short press and long press.
+config.takotech.toolbox.shortPressMenuStyle.name=Menu theme (short press)
+config.takotech.toolbox.shortPressMenuStyle.comment=Wheel theme used when a quick tap opens the menu.
+config.takotech.toolbox.longPressMenuStyle.name=Menu theme (long press)
+config.takotech.toolbox.longPressMenuStyle.comment=Wheel theme used when the key is held down.
+
+config.takotech.toolbox.style.TokoUP=Tako UP theme
+config.takotech.toolbox.style.GregTech=GT theme
+config.takotech.toolbox.style.Toko=Tako theme
+
 key.takotech.category=TakoTechUP
-key.takotech.toolbox_plus.desc=Selector Tool - Toolbox Plus
+key.takotech.toolbox_plus.desc=Open tool selection menu - Toolbox Plus
+key.takotech.toolbox_plus.hold=Hold tool selection menu - Toolbox Plus
 key.takotech.mouse.left=Mouse Left
 key.takotech.mouse.right=Mouse Right
 key.takotech.mouse.middle=Mouse Middle

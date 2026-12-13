@@ -1,10 +1,7 @@
 package moe.takochan.takotech.coremod.mixin.gt;
 
-import static moe.takochan.takotech.client.settings.GameSettings.selectTool;
-
 import java.util.List;
 
-import net.minecraft.client.settings.GameSettings;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -16,6 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import gregtech.api.items.MetaBaseItem;
 import gregtech.api.items.MetaGeneratedTool;
+import moe.takochan.takotech.client.settings.GameSettings;
 import moe.takochan.takotech.constants.NBTConstants;
 import moe.takochan.takotech.constants.NameConstants;
 import moe.takochan.takotech.utils.CommonUtils;
@@ -25,9 +23,7 @@ import moe.takochan.takotech.utils.I18nUtils;
 public abstract class MetaBaseItemMixin {
 
     /**
-     * 注入方法：在 MetaBaseItem 的 addInformation 方法返回时执行
-     * <p>
-     * 用于在工具提示中添加工具箱的相关信息
+     * 在 addInformation 返回时补充工具箱提示。
      *
      * @param aStack  物品堆栈
      * @param aPlayer 玩家
@@ -38,18 +34,21 @@ public abstract class MetaBaseItemMixin {
     @Inject(method = "addInformation", at = @At("RETURN"))
     public final void addInformation(ItemStack aStack, EntityPlayer aPlayer, List<String> aList, boolean aF3_H,
         CallbackInfo ci) {
-        // 检查物品是否为 MetaGeneratedTool
         if (aStack.getItem() instanceof MetaGeneratedTool) {
-            // 获取物品的 NBT 数据
+            // 读取 NBT
             NBTTagCompound nbt = CommonUtils.openNbtData(aStack);
-            // 检查是否存在工具箱数据和槽位数据
+            // 仅有工具箱数据与槽位数据时才提示
             if (!nbt.hasKey(NBTConstants.TOOLBOX_DATA) || !nbt.hasKey(NBTConstants.TOOLBOX_SLOT)) return;
-            // 添加工具箱的描述信息
+            // 短按与长按各一行
             aList.add("");
             aList.add(
                 I18nUtils.tooltip(
+                    "toolbox_plus.select_tool",
+                    I18nUtils.keyDisplayNameBracketed(GameSettings.getShortKeyCode())));
+            aList.add(
+                I18nUtils.tooltip(
                     NameConstants.ITEM_TOOLBOX_PLUS_DESC,
-                    GameSettings.getKeyDisplayString(selectTool.getKeyCode())));
+                    I18nUtils.keyDisplayNameBracketed(GameSettings.getHoldKeyCode())));
         }
     }
 }

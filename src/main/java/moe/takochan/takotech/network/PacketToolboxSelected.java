@@ -54,6 +54,7 @@ public class PacketToolboxSelected implements IMessage {
                 .getBoolean(ItemGTToolbox.TOOLBOX_OPEN_KEY))) return;
 
             // Prepare the swap on copies so a stale selection cannot detach the toolbox from the held tool.
+            // 先在副本上完成交换；若客户端提交了过期槽位，不能让工具箱从手持工具中丢失。
             if (ToolboxHelper.hasDetachedToolbox(held)) {
                 NBTTagCompound heldTag = held.getTagCompound();
                 if (!heldTag.hasKey(NBTConstants.TOOLBOX_SLOT, Constants.NBT.TAG_INT)) return;
@@ -83,6 +84,8 @@ public class PacketToolboxSelected implements IMessage {
             }
 
             player.inventory.setInventorySlotContents(player.inventory.currentItem, replacement);
+            // 选择界面使用空容器，需主动同步玩家背包以更新热栏图标并触发手持物切换动画。
+            player.inventoryContainer.detectAndSendChanges();
         }
     }
 }

@@ -15,6 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import gregtech.common.render.GTRenderUtil;
 import gregtech.common.render.MetaGeneratedToolRenderer;
+import moe.takochan.takotech.client.gui.GuiToolboxPlusSelect;
 import moe.takochan.takotech.common.loader.ItemLoader;
 import moe.takochan.takotech.constants.NBTConstants;
 import moe.takochan.takotech.utils.CommonUtils;
@@ -41,6 +42,9 @@ public abstract class MetaGeneratedToolRendererMixin {
             // 检查是否存在工具箱数据和槽位数据
             if (!nbt.hasKey(NBTConstants.TOOLBOX_DATA) || !nbt.hasKey(NBTConstants.TOOLBOX_SLOT)) return;
 
+            // 选择菜单自己绘制图标，避免覆盖工具图标
+            if (Minecraft.getMinecraft().currentScreen instanceof GuiToolboxPlusSelect) return;
+
             // 获取工具箱的基础图标
             IIcon baseIcon = ItemLoader.ITEM_TOOLBOX_PLUS.getBaseIcon();
             if (baseIcon != null) {
@@ -59,6 +63,7 @@ public abstract class MetaGeneratedToolRendererMixin {
                 Minecraft.getMinecraft().renderEngine.bindTexture(TextureMap.locationItemsTexture);
 
                 // 设置缩放和偏移
+                GL11.glPushMatrix();
                 double scale = 0.6;
                 double offset = (1 - scale) * 16;
                 GL11.glTranslated(offset, offset, 0.002);
@@ -68,7 +73,7 @@ public abstract class MetaGeneratedToolRendererMixin {
                 GTRenderUtil.renderItem(IItemRenderer.ItemRenderType.INVENTORY, baseIcon);
 
                 // 恢复原始状态
-                GL11.glLoadIdentity();
+                GL11.glPopMatrix();
                 if (wasBlendEnabled) GL11.glEnable(GL11.GL_BLEND);
                 else GL11.glDisable(GL11.GL_BLEND);
                 GL11.glBlendFunc(blendSrc, blendDst);

@@ -18,5 +18,6 @@ public class NameConstants {
 
     public static final String KEY_CATEGORY = "category";
     public static final String KEY_TOOLBOX_PLUS = ITEM_TOOLBOX_PLUS + ".desc";
+    public static final String KEY_TOOLBOX_PLUS_HOLD = ITEM_TOOLBOX_PLUS + ".hold";
 
 }
