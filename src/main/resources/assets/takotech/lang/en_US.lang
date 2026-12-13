@@ -22,9 +22,9 @@ tooltip.takotech.ore_storage_cell.desc.exclude=Excluded Ore Dictionary Prefixes
 tooltip.takotech.web_controller.desc=Unfinished, do not use. It may cause archive corruption.
 tooltip.takotech.web_controller.desc.1=Controller Id
 
-tooltip.takotech.toolbox_plus.desc=§rHold §6[%s] §rto open the tool switch menu
+tooltip.takotech.toolbox_plus.desc=§rHold %s to keep the tool selection menu open
 tooltip.takotech.toolbox_plus.open_toolbox=%s: Open toolbox
-tooltip.takotech.toolbox_plus.select_tool=%s: Open tool selection wheel
+tooltip.takotech.toolbox_plus.select_tool=§rShort-press %s to open the tool selection menu
 gui.takotech.toolbox_plus.title=Advanced Toolbox
 
 key.takotech.category=TakoTechUP
