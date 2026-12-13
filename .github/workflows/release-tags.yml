@@ -1,4 +1,3 @@
-
 name: Release tagged build
 
 on:
@@ -10,7 +9,76 @@ permissions:
   contents: write
 
 jobs:
-  release-tags:
+  release:
     if: ${{ startsWith(github.ref, 'refs/tags/') }}
-    uses: GTNewHorizons/GTNH-Actions-Workflows/.github/workflows/release-tags.yml@master
-    secrets: inherit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout mod repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Determine JDK versions
+        id: jdk
+        shell: bash
+        run: |
+          {
+            echo 'versions<<EOF'
+            echo 8
+            echo 17
+            echo 21
+            if [[ -f gradle/gradle-daemon-jvm.properties ]]; then
+              grep -E '^toolchainVersion=' gradle/gradle-daemon-jvm.properties | cut -d= -f2
+            fi
+            echo EOF
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Set up JDK versions
+        uses: actions/setup-java@v4
+        with:
+          java-version: ${{ steps.jdk.outputs.versions }}
+          distribution: temurin
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build the mod
+        run: ./gradlew --no-daemon build
+
+      - name: Prepare release metadata
+        id: meta
+        shell: bash
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          version="${tag#v}"
+
+          echo "title=TakoTechUP v${version}" >> "$GITHUB_OUTPUT"
+
+          # 预发布状态按 SemVer 判定：0.x 属初始开发阶段，带 -alpha/-beta/-rc 后缀的同样是预发布
+          if [[ "$version" == 0.* || "$version" == *-* ]]; then
+            echo "prerelease=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "prerelease=false" >> "$GITHUB_OUTPUT"
+          fi
+
+          # 打 tag 的描述取 tag 自身的说明，轻量 tag 落在提交信息上；去掉 chore: 那行，其余原样作为 Release notes
+          # 写在仓库外，避免未跟踪文件让 GTNHGradle 把产物版本标成 dirty
+          git for-each-ref --format='%(contents)' "refs/tags/${tag}" \
+            | awk 'BEGIN { head = 1 } /^chore:/ { next } { if (head && $0 ~ /^[[:space:]]*$/) next; head = 0; print }' \
+            > "${RUNNER_TEMP}/release_notes.md"
+
+          echo "release notes lines: $(wc -l < "${RUNNER_TEMP}/release_notes.md")"
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ steps.meta.outputs.title }}
+          tag_name: ${{ github.ref_name }}
+          body_path: ${{ runner.temp }}/release_notes.md
+          generate_release_notes: true
+          prerelease: ${{ steps.meta.outputs.prerelease }}
+          files: build/libs/*.jar
+          fail_on_unmatched_files: true
