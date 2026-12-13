@@ -27,6 +27,47 @@ tooltip.takotech.toolbox_plus.open_toolbox=%s：打开工具箱
 tooltip.takotech.toolbox_plus.select_tool=§r短按 %s 打开工具选择菜单
 gui.takotech.toolbox_plus.title=高级工具箱
 
+# 配置界面
+gui.takotech.config.title=塔可科技UP 配置
+gui.takotech.config.done=完成
+gui.takotech.config.cancel=取消
+gui.takotech.config.on=开
+gui.takotech.config.off=关
+
+config.takotech.group.ore=矿典匹配
+config.takotech.ore.oreDefs.name=矿典前缀
+config.takotech.ore.oreDefs.comment=用英文逗号分隔的矿典前缀列表，矿物存储元件按这些前缀判断哪些物品可以收纳。
+
+config.takotech.group.web=Web 控制器
+config.takotech.web.isEnabled.name=启用 Web 控制器
+config.takotech.web.isEnabled.comment=关闭后方块与配方不再参与游戏，改动需要重启游戏才会生效。
+config.takotech.web.allowSelfHosting.name=允许自建服务器
+config.takotech.web.allowSelfHosting.comment=允许连接玩家自己搭建的服务端，而不只是默认地址。
+config.takotech.web.defaultServerAddress.name=默认服务器地址
+config.takotech.web.defaultServerAddress.comment=尚未单独指定地址时使用的服务器 IP 或域名。
+config.takotech.web.defaultPort.name=默认端口
+config.takotech.web.defaultPort.comment=连接服务器使用的端口号，取值范围是 0 到 65535。
+config.takotech.web.useSSL.name=启用加密连接
+config.takotech.web.useSSL.comment=服务端已开启 https 时打开，通信内容会被加密后再发送。
+
+config.takotech.group.toolbox=高级工具箱
+config.takotech.toolbox.renderToolTip.name=悬停显示工具提示
+config.takotech.toolbox.renderToolTip.comment=光标停在轮盘扇区上时，额外弹出该物品的完整提示框。
+config.takotech.toolbox.unifiedMenuKey.name=使用统一菜单按键
+config.takotech.toolbox.unifiedMenuKey.comment=打开后按键控制里只有一项「打开工具选择菜单」：轻点打开常驻菜单，按住则松开时按光标位置选取。
+config.takotech.toolbox.unifiedMenuStyle.name=使用统一菜单主题
+config.takotech.toolbox.unifiedMenuStyle.comment=打开后短按与长按共用同一个轮盘主题，关闭才能分别设置两者。
+config.takotech.toolbox.menuStyle.name=菜单主题
+config.takotech.toolbox.menuStyle.comment=短按与长按共用的轮盘主题。
+config.takotech.toolbox.shortPressMenuStyle.name=菜单主题（短按）
+config.takotech.toolbox.shortPressMenuStyle.comment=轻点按键打开菜单时使用的轮盘主题。
+config.takotech.toolbox.longPressMenuStyle.name=菜单主题（长按）
+config.takotech.toolbox.longPressMenuStyle.comment=按住按键打开菜单时使用的轮盘主题。
+
+config.takotech.toolbox.style.TokoUP=塔可UP主题
+config.takotech.toolbox.style.GregTech=GT主题
+config.takotech.toolbox.style.Toko=塔可主题
+
 key.takotech.category=塔可科技UP
 key.takotech.toolbox_plus.desc=打开工具选择菜单 - 高级工具箱
 key.takotech.toolbox_plus.hold=按住工具选择菜单 - 高级工具箱
