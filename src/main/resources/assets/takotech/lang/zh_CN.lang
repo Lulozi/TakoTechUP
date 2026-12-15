@@ -68,9 +68,9 @@ config.takotech.toolbox.shortPressMenuStyle.comment=轻点按键打开菜单时�
 config.takotech.toolbox.longPressMenuStyle.name=菜单主题（长按）
 config.takotech.toolbox.longPressMenuStyle.comment=按住按键打开菜单时使用的轮盘主题。
 
-config.takotech.toolbox.style.TokoUP=塔可UP主题
-config.takotech.toolbox.style.GregTech=GT主题
-config.takotech.toolbox.style.Toko=塔可主题
+config.takotech.toolbox.style.TokoUP=塔可UP
+config.takotech.toolbox.style.GregTech=GT
+config.takotech.toolbox.style.Toko=塔可
 
 key.takotech.category=塔可科技UP
 key.takotech.toolbox_plus.desc=打开工具选择菜单 - 高级工具箱

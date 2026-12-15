@@ -68,9 +68,9 @@ config.takotech.toolbox.shortPressMenuStyle.comment=Wheel theme used when a quic
 config.takotech.toolbox.longPressMenuStyle.name=Menu theme (long press)
 config.takotech.toolbox.longPressMenuStyle.comment=Wheel theme used when the key is held down.
 
-config.takotech.toolbox.style.TokoUP=Tako UP theme
-config.takotech.toolbox.style.GregTech=GT theme
-config.takotech.toolbox.style.Toko=Tako theme
+config.takotech.toolbox.style.TokoUP=Tako UP
+config.takotech.toolbox.style.GregTech=GT
+config.takotech.toolbox.style.Toko=Tako
 
 key.takotech.category=TakoTechUP
 key.takotech.toolbox_plus.desc=Open tool selection menu - Toolbox Plus
