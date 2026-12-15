@@ -49,8 +49,8 @@ public class OreStorageCellRenderer implements IItemRenderer {
         if (overlay != null) {
             GL11.glPushMatrix();
 
-            // 将叠加图标缩小到原大小的1/2
-            float scale = 0.4f;
+            // 将叠加图标缩小到原大小的55%
+            float scale = 0.55f;
             GL11.glScalef(scale, scale, scale);
 
             // 移动到右下角 (计算缩放后的位置)
