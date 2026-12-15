@@ -14,6 +14,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.gtnewhorizon.gtnhlib.config.ConfigurationManager;
 
+import moe.takochan.takotech.config.OreCellStyle;
 import moe.takochan.takotech.config.TakoTechConfig;
 import moe.takochan.takotech.config.ToolboxConfig;
 import moe.takochan.takotech.config.ToolboxMenuStyle;
@@ -42,6 +43,8 @@ public class TakoTechGuiConfig extends GuiScreen {
     // 样式按钮顺序：塔可UP → GT → 塔可
     private static final ToolboxMenuStyle[] STYLE_ORDER = { ToolboxMenuStyle.TokoUP, ToolboxMenuStyle.GregTech,
         ToolboxMenuStyle.Toko };
+    // 元件图标按钮顺序：高版本 → 旧版本
+    private static final OreCellStyle[] CELL_STYLE_ORDER = { OreCellStyle.New, OreCellStyle.Old };
 
     private final GuiScreen parent;
     private final Pending pending = new Pending();
@@ -80,6 +83,7 @@ public class TakoTechGuiConfig extends GuiScreen {
         rows.add(Row.group(text("config.takotech.group.ore")));
         rows.add(
             Row.text("oreDefs", text("config.takotech.ore.oreDefs.name"), text("config.takotech.ore.oreDefs.comment")));
+        rows.add(Row.enum2("cellStyle", name("ore.cellStyle"), comment("ore.cellStyle")));
 
         rows.add(Row.group(text("config.takotech.group.web")));
         rows.add(Row.bool("webEnabled", name("web.isEnabled"), comment("web.isEnabled")));
@@ -177,6 +181,27 @@ public class TakoTechGuiConfig extends GuiScreen {
                     boolean selected = i == value;
                     boolean hovered = isInside(mouseX, mouseY, buttonX, buttonY, buttonWidth, 18);
                     drawButton(buttonX, buttonY, buttonWidth, 18, hovered, styleName(STYLE_ORDER[i]), selected);
+                }
+                break;
+            }
+            case Row.ENUM2: {
+                drawString(fontRendererObj, row.label, MARGIN, y + 4, 0xE0E0E0);
+                int value = pending.cellStyleIndex();
+                int totalWidth = width - MARGIN * 2;
+                int buttonWidth = (totalWidth - BUTTON_GAP) / 2;
+                for (int i = 0; i < CELL_STYLE_ORDER.length; i++) {
+                    int buttonX = MARGIN + i * (buttonWidth + BUTTON_GAP);
+                    int buttonY = y + 14;
+                    boolean selected = i == value;
+                    boolean hovered = isInside(mouseX, mouseY, buttonX, buttonY, buttonWidth, 18);
+                    drawButton(
+                        buttonX,
+                        buttonY,
+                        buttonWidth,
+                        18,
+                        hovered,
+                        cellStyleName(CELL_STYLE_ORDER[i]),
+                        selected);
                 }
                 break;
             }
@@ -282,6 +307,19 @@ public class TakoTechGuiConfig extends GuiScreen {
                     int buttonX = MARGIN + i * (buttonWidth + BUTTON_GAP);
                     if (isInside(mouseX, mouseY, buttonX, rowY + 14, buttonWidth, 18)) {
                         pending.setStyleIndex(row.id, i);
+                        break;
+                    }
+                }
+                break;
+            }
+            case Row.ENUM2: {
+                commitEditing();
+                int totalWidth = width - MARGIN * 2;
+                int buttonWidth = (totalWidth - BUTTON_GAP) / 2;
+                for (int i = 0; i < CELL_STYLE_ORDER.length; i++) {
+                    int buttonX = MARGIN + i * (buttonWidth + BUTTON_GAP);
+                    if (isInside(mouseX, mouseY, buttonX, rowY + 14, buttonWidth, 18)) {
+                        pending.setCellStyleIndex(i);
                         break;
                     }
                 }
@@ -412,6 +450,10 @@ public class TakoTechGuiConfig extends GuiScreen {
         return text("config.takotech.toolbox.style." + style.name());
     }
 
+    private String cellStyleName(OreCellStyle style) {
+        return text("config.takotech.ore.cellStyle.style." + style.name());
+    }
+
     private static String text(String key) {
         return I18n.format(key);
     }
@@ -434,6 +476,7 @@ public class TakoTechGuiConfig extends GuiScreen {
         static final int BOOL = 1;
         static final int ENUM = 2;
         static final int TEXT = 3;
+        static final int ENUM2 = 4;
 
         final int kind;
         // 字段标识，用于从 Pending 读写值
@@ -460,6 +503,10 @@ public class TakoTechGuiConfig extends GuiScreen {
             return new Row(ENUM, id, label, comment);
         }
 
+        static Row enum2(String id, String label, String comment) {
+            return new Row(ENUM2, id, label, comment);
+        }
+
         static Row text(String id, String label, String comment) {
             return new Row(TEXT, id, label, comment);
         }
@@ -469,6 +516,7 @@ public class TakoTechGuiConfig extends GuiScreen {
                 case GROUP:
                     return GROUP_HEIGHT;
                 case ENUM:
+                case ENUM2:
                     return ENUM_ROW_HEIGHT;
                 default:
                     return SIMPLE_ROW_HEIGHT;
@@ -482,6 +530,7 @@ public class TakoTechGuiConfig extends GuiScreen {
     private static final class Pending {
 
         private String oreDefs;
+        private OreCellStyle cellStyle;
         private boolean isEnabled;
         private boolean allowSelfHosting;
         private String serverAddress;
@@ -496,6 +545,7 @@ public class TakoTechGuiConfig extends GuiScreen {
 
         void load() {
             oreDefs = TakoTechConfig.oreDefs == null ? "" : String.join(", ", TakoTechConfig.oreDefs);
+            cellStyle = TakoTechConfig.cellStyle == null ? OreCellStyle.Old : TakoTechConfig.cellStyle;
             isEnabled = WebControllerConfig.isEnabled;
             allowSelfHosting = WebControllerConfig.allowSelfHosting;
             serverAddress = WebControllerConfig.defaultServerAddress;
@@ -513,6 +563,7 @@ public class TakoTechGuiConfig extends GuiScreen {
 
         void apply() {
             TakoTechConfig.oreDefs = parseOreDefs(oreDefs);
+            TakoTechConfig.cellStyle = cellStyle;
             WebControllerConfig.isEnabled = isEnabled;
             WebControllerConfig.allowSelfHosting = allowSelfHosting;
             WebControllerConfig.defaultServerAddress = serverAddress;
@@ -604,6 +655,17 @@ public class TakoTechGuiConfig extends GuiScreen {
                 if (STYLE_ORDER[i] == style) return i;
             }
             return 0;
+        }
+
+        int cellStyleIndex() {
+            for (int i = 0; i < CELL_STYLE_ORDER.length; i++) {
+                if (CELL_STYLE_ORDER[i] == cellStyle) return i;
+            }
+            return 0;
+        }
+
+        void setCellStyleIndex(int index) {
+            cellStyle = CELL_STYLE_ORDER[MathHelper.clamp_int(index, 0, CELL_STYLE_ORDER.length - 1)];
         }
 
         void setStyleIndex(String id, int index) {
