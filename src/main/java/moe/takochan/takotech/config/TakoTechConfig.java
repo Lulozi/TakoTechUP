@@ -20,6 +20,11 @@ public class TakoTechConfig {
     @Config.Sync
     public static String[] oreDefs;
 
+    @Config.LangKey("config.takotech.ore.cellStyle.name")
+    @Config.Comment("ME 矿物存储元件使用的图标样式。")
+    @Config.DefaultEnum("Old")
+    public static OreCellStyle cellStyle;
+
     /**
      * 初始化配置。
      */

@@ -49,6 +49,8 @@ import moe.takochan.takotech.common.item.BaseAECellItem;
 import moe.takochan.takotech.common.storage.ITakoCellInventory;
 import moe.takochan.takotech.common.storage.ITakoCellInventoryHandler;
 import moe.takochan.takotech.common.storage.inventory.OreStorageCellInventory;
+import moe.takochan.takotech.config.OreCellStyle;
+import moe.takochan.takotech.config.TakoTechConfig;
 import moe.takochan.takotech.constants.NameConstants;
 import moe.takochan.takotech.utils.CommonUtils;
 import moe.takochan.takotech.utils.I18nUtils;
@@ -69,6 +71,8 @@ public class ItemOreStorageCell extends BaseAECellItem implements IStorageCell, 
         OreStorageType.class);
 
     private final IIcon[] overlayIcons = new IIcon[OreStorageType.values().length];
+    // 高版本底图图标，由设置决定是否在物品栏显示。
+    private IIcon newBaseIcon;
 
     private final int perType = 1;
     private final double idleDrain;
@@ -112,10 +116,26 @@ public class ItemOreStorageCell extends BaseAECellItem implements IStorageCell, 
     @Override
     public void registerIcons(IIconRegister register) {
         super.registerIcons(register);
+        newBaseIcon = register.registerIcon(Reference.RESOURCE_ROOT_ID + ":ore_storage_cell_new");
         for (final OreStorageType type : OreStorageType.values()) {
             this.overlayIcons[type.getMeta()] = register
                 .registerIcon(Reference.RESOURCE_ROOT_ID + ":ore_" + type.getMeta());
         }
+    }
+
+    /**
+     * 是否显示高版本底图。
+     */
+    @SideOnly(Side.CLIENT)
+    public static boolean useNewIcon() {
+        return TakoTechConfig.cellStyle == OreCellStyle.New;
+    }
+
+    @SideOnly(Side.CLIENT)
+    @Override
+    public IIcon getIconIndex(ItemStack itemStack) {
+        if (useNewIcon() && newBaseIcon != null) return newBaseIcon;
+        return super.getIconIndex(itemStack);
     }
 
     /**

@@ -37,6 +37,10 @@ gui.takotech.config.off=关
 config.takotech.group.ore=矿典匹配
 config.takotech.ore.oreDefs.name=矿典前缀
 config.takotech.ore.oreDefs.comment=用英文逗号分隔的矿典前缀列表，矿物存储元件按这些前缀判断哪些物品可以收纳。
+config.takotech.ore.cellStyle.name=ME存储元件样式
+config.takotech.ore.cellStyle.comment=选择矿物存储元件在物品栏中显示的底图样式，视觉改动无需重启。
+config.takotech.ore.cellStyle.style.New=高版本
+config.takotech.ore.cellStyle.style.Old=旧版本
 
 config.takotech.group.web=Web 控制器
 config.takotech.web.isEnabled.name=启用 Web 控制器
@@ -64,9 +68,9 @@ config.takotech.toolbox.shortPressMenuStyle.comment=轻点按键打开菜单时�
 config.takotech.toolbox.longPressMenuStyle.name=菜单主题（长按）
 config.takotech.toolbox.longPressMenuStyle.comment=按住按键打开菜单时使用的轮盘主题。
 
-config.takotech.toolbox.style.TokoUP=塔可UP主题
-config.takotech.toolbox.style.GregTech=GT主题
-config.takotech.toolbox.style.Toko=塔可主题
+config.takotech.toolbox.style.TokoUP=塔可UP
+config.takotech.toolbox.style.GregTech=GT
+config.takotech.toolbox.style.Toko=塔可
 
 key.takotech.category=塔可科技UP
 key.takotech.toolbox_plus.desc=打开工具选择菜单 - 高级工具箱

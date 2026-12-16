@@ -37,6 +37,10 @@ gui.takotech.config.off=Off
 config.takotech.group.ore=Ore Dictionary Matching
 config.takotech.ore.oreDefs.name=Ore dictionary prefixes
 config.takotech.ore.oreDefs.comment=Comma-separated prefixes the ore storage cell uses to decide which items it accepts.
+config.takotech.ore.cellStyle.name=ME storage cell style
+config.takotech.ore.cellStyle.comment=Base icon shown by the ore storage cell in inventories; visual only, no restart needed.
+config.takotech.ore.cellStyle.style.New=Modern
+config.takotech.ore.cellStyle.style.Old=Legacy
 
 config.takotech.group.web=Web Controller
 config.takotech.web.isEnabled.name=Enable Web Controller
@@ -64,9 +68,9 @@ config.takotech.toolbox.shortPressMenuStyle.comment=Wheel theme used when a quic
 config.takotech.toolbox.longPressMenuStyle.name=Menu theme (long press)
 config.takotech.toolbox.longPressMenuStyle.comment=Wheel theme used when the key is held down.
 
-config.takotech.toolbox.style.TokoUP=Tako UP theme
-config.takotech.toolbox.style.GregTech=GT theme
-config.takotech.toolbox.style.Toko=Tako theme
+config.takotech.toolbox.style.TokoUP=Tako UP
+config.takotech.toolbox.style.GregTech=GT
+config.takotech.toolbox.style.Toko=Tako
 
 key.takotech.category=TakoTechUP
 key.takotech.toolbox_plus.desc=Open tool selection menu - Toolbox Plus

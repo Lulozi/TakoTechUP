@@ -49,13 +49,18 @@ public class OreStorageCellRenderer implements IItemRenderer {
         if (overlay != null) {
             GL11.glPushMatrix();
 
-            // 将叠加图标缩小到原大小的1/2
-            float scale = 0.4f;
+            // 将叠加图标缩小到原大小的55%
+            float scale = 0.55f;
             GL11.glScalef(scale, scale, scale);
 
             // 移动到右下角 (计算缩放后的位置)
             float offsetX = (1 - scale) / scale;
             float offsetY = 0.01f;
+            if (ItemOreStorageCell.useNewIcon()) {
+                // 高版本图标位置往上一格
+                float onePixel = 1F / (16F * scale);
+                offsetY += onePixel;
+            }
             GL11.glTranslatef(offsetX, offsetY, -0.1f);
 
             drawIcon(overlay);
