@@ -4,7 +4,7 @@ import com.gtnewhorizon.gtnhlib.config.Config;
 
 import moe.takochan.takotech.common.Reference;
 
-@Config(modid = Reference.MODID, configSubDirectory = "TakoTech", filename = "config", category = "toolbox")
+@Config(modid = Reference.MODID, configSubDirectory = "TakoTechUP", filename = "config", category = "toolbox")
 public class ToolboxConfig {
 
     @Config.LangKey("config.takotech.toolbox.renderToolTip.name")

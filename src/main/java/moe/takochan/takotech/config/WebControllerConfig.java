@@ -4,7 +4,7 @@ import com.gtnewhorizon.gtnhlib.config.Config;
 
 import moe.takochan.takotech.common.Reference;
 
-@Config(modid = Reference.MODID, configSubDirectory = "TakoTech", filename = "config", category = "webcontroller")
+@Config(modid = Reference.MODID, configSubDirectory = "TakoTechUP", filename = "config", category = "webcontroller")
 public class WebControllerConfig {
 
     @Config.Comment("表示功能是否启用，若设置为 true，则启用该功能")

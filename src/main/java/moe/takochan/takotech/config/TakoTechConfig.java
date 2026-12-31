@@ -6,7 +6,7 @@ import com.gtnewhorizon.gtnhlib.config.ConfigurationManager;
 
 import moe.takochan.takotech.common.Reference;
 
-@Config(modid = Reference.MODID, configSubDirectory = "TakoTech", filename = "config")
+@Config(modid = Reference.MODID, configSubDirectory = "TakoTechUP", filename = "config")
 public class TakoTechConfig {
 
     @Config.Comment("匹配矿典前缀（不支持正则哦）")
